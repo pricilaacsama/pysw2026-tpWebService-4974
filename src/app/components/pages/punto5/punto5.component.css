@@ -1,0 +1,152 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Segoe UI',sans-serif;
+}
+
+.title{
+  font-size:48px;
+  font-weight:700;
+  color:#111827;
+  margin-bottom:10px;
+}
+
+.music-page{
+  min-height:100vh;
+
+  background:#f1f5f9;
+
+  padding:40px 20px;
+}
+
+.search-box{
+  text-align:center;
+
+  margin-bottom:50px;
+}
+
+.search-box h1{
+  font-size:48px;
+
+  color:#0f172a;
+
+  margin-bottom:10px;
+}
+
+.search-box p{
+  color:#64748b;
+
+  margin-bottom:30px;
+}
+
+.search-container{
+  display:flex;
+
+  justify-content:center;
+
+  gap:15px;
+
+  flex-wrap:wrap;
+}
+
+.search-container input{
+  width:350px;
+
+  padding:14px;
+
+  border-radius:14px;
+
+  border:1px solid #cbd5e1;
+
+  outline:none;
+
+  font-size:15px;
+
+  background:white;
+}
+
+.search-container button{
+  padding:14px 25px;
+
+  border:none;
+
+  border-radius:14px;
+
+  background:#0f172a;
+
+  color:white;
+
+  font-weight:600;
+
+  cursor:pointer;
+
+  transition:.3s;
+}
+
+.search-container button:hover{
+  background:#1e293b;
+}
+
+.songs-grid{
+  display:grid;
+
+  grid-template-columns:
+    repeat(auto-fit,minmax(260px,1fr));
+
+  gap:25px;
+
+  max-width:1400px;
+
+  margin:auto;
+}
+
+.song-card{
+  background:white;
+
+  border-radius:20px;
+
+  overflow:hidden;
+
+  box-shadow:
+    0 10px 25px rgba(0,0,0,.08);
+
+  transition:.3s;
+}
+
+.song-card:hover{
+  transform:translateY(-5px);
+}
+
+.song-card img{
+  width:100%;
+
+  height:260px;
+
+  object-fit:cover;
+}
+
+.song-info{
+  padding:20px;
+}
+
+.song-info h3{
+  color:#0f172a;
+
+  margin-bottom:8px;
+
+  font-size:20px;
+}
+
+.song-info p{
+  color:#64748b;
+
+  margin-bottom:20px;
+}
+
+audio{
+  width:100%;
+}

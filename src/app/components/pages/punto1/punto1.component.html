@@ -1,0 +1,53 @@
+<div class="movies-page">
+
+    <div class="top">
+
+        <button (click)="cargarMovies()">
+            Cargar Películas
+        </button>
+
+    </div>
+
+    @if(loading){
+
+        <div class="loading">
+            Cargando películas...
+        </div>
+
+    }
+
+    <div class="movies-container">
+
+        @for(movie of movies; track movie.rank){
+
+            <div class="movie-card">
+
+                <img [src]="movie.image" [alt]="movie.title">
+
+                <div class="content">
+
+                    <h2>{{ movie.title }}</h2>
+
+                    <p>
+                        <strong>Año:</strong>
+                        {{ movie.year }}
+                    </p>
+
+                    <p>
+                        <strong>Género:</strong>
+                        {{ movie.genre }}
+                    </p>
+
+                    <p class="description">
+                        {{ movie.description }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        }
+
+    </div>
+
+</div>

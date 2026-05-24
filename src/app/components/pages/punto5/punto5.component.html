@@ -1,0 +1,69 @@
+<div class="music-page">
+
+  <div class="search-box">
+
+    <h1 class="title">
+       Buscador Musical
+    </h1>
+
+    <p>
+      Busca canciones y escucha previews
+    </p>
+
+    <div class="search-container">
+
+      <input
+        type="text"
+        placeholder="Buscar canción o artista..."
+        [(ngModel)]="busqueda"
+      />
+
+      <button (click)="buscarMusica()">
+
+        Buscar
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="songs-grid">
+
+    @for(cancion of canciones; track cancion.trackId){
+
+      <div class="song-card">
+
+        <img
+          [src]="cancion.artworkUrl100"
+          [alt]="cancion.trackName"
+        />
+
+        <div class="song-info">
+
+          <h3>
+            {{ cancion.trackName }}
+          </h3>
+
+          <p>
+            {{ cancion.artistName }}
+          </p>
+
+          <audio controls>
+
+            <source
+              [src]="cancion.previewUrl"
+              type="audio/mpeg"
+            />
+
+          </audio>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</div>

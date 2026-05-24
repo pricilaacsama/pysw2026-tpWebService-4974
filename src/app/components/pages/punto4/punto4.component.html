@@ -1,0 +1,90 @@
+<div class="tts-page">
+
+  <div class="tts-card">
+
+    <h1>
+       Texto a Voz
+    </h1>
+
+    <p>
+      Convierte texto en audio usando IA
+    </p>
+
+    <div class="form-group">
+
+      <label>
+        Texto
+      </label>
+
+      <textarea
+        rows="6"
+        placeholder="Escribe un texto..."
+        [(ngModel)]="texto">
+
+      </textarea>
+
+    </div>
+
+    <div class="form-group">
+
+      <label>
+        Voz
+      </label>
+
+      <select [(ngModel)]="voz">
+
+        <option value="alloy">
+          Alloy
+        </option>
+
+        <option value="echo">
+          Echo
+        </option>
+
+        <option value="fable">
+          Fable
+        </option>
+
+        <option value="onyx">
+          Onyx
+        </option>
+
+        <option value="nova">
+          Nova
+        </option>
+
+        <option value="shimmer">
+          Shimmer
+        </option>
+
+      </select>
+
+    </div>
+
+    <button
+      class="generate-btn"
+      (click)="generarAudio()">
+
+      Generar Audio
+
+    </button>
+
+    @if(audioUrl){
+
+      <div class="audio-container">
+
+        <audio controls>
+
+          <source
+            [src]="audioUrl"
+            type="audio/mpeg">
+
+        </audio>
+
+      </div>
+
+    }
+
+  </div>
+
+</div>

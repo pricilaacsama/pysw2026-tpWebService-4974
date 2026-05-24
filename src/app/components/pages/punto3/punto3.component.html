@@ -1,0 +1,126 @@
+<div class="converter-page">
+
+  <div class="converter-card">
+
+    <div class="header">
+
+      <h1> Conversor de Moneda</h1>
+
+      <p>
+        Convierte valores entre diferentes monedas
+      </p>
+
+    </div>
+
+    <div class="text-center mb-4">
+
+      <button
+        class="load-btn"
+        (click)="obtenerListaMoneda()">
+
+        <i class="bi bi-cloud-arrow-down"></i>
+        Cargar Monedas
+
+      </button>
+
+    </div>
+
+    <div class="input-group-custom">
+
+      <label for="monto">
+        Cantidad
+      </label>
+
+      <input
+        type="text"
+        id="monto"
+        placeholder="Ej: 100.00"
+        [(ngModel)]="monto"
+      />
+
+    </div>
+
+    <div class="input-group-custom">
+
+      <label>
+        Moneda Origen
+      </label>
+
+      <select [(ngModel)]="origen">
+
+        @for(moneda of listaMoneda; track $index) {
+
+          <option [value]="moneda[0]">
+
+            {{ moneda[0] }} - {{ moneda[1] }}
+
+          </option>
+
+        }
+
+      </select>
+
+    </div>
+
+    <div class="input-group-custom">
+
+      <label>
+        Moneda Destino
+      </label>
+
+      <select [(ngModel)]="destino">
+
+        @for(moneda of listaMoneda; track $index) {
+
+          <option [value]="moneda[0]">
+
+            {{ moneda[0] }} - {{ moneda[1] }}
+
+          </option>
+
+        }
+
+      </select>
+
+    </div>
+
+    <div class="text-center mt-4">
+
+      <button
+        class="convert-btn"
+        (click)="obtenerConversion()">
+
+        <i class="bi bi-arrow-left-right"></i>
+        Convertir
+
+      </button>
+
+    </div>
+
+    @if(conversionResultado !== null){
+
+      <div class="result-box">
+
+        <h5>
+          Resultado
+        </h5>
+
+        <p>
+
+          <strong>{{ monto }}</strong>
+          {{ origen }}
+
+          =
+
+          <strong>{{ conversionResultado | number: '1.2-2' }}</strong>
+          {{ destino }}
+
+        </p>
+
+      </div>
+
+    }
+
+  </div>
+
+</div>

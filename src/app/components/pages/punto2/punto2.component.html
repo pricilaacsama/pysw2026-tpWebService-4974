@@ -1,0 +1,132 @@
+<div class="cars-page container-fluid py-5">
+
+  <div class="hero text-center mb-5">
+
+    <h1 class="title">
+        Card Maker
+    </h1>
+
+    <p class="subtitle">
+      Explora marcas y modelos del mercado automotor
+    </p>
+
+    <button
+      class="btn custom-btn mt-3"
+      type="button"
+      id="obtener"
+      (click)="obtenerMarcas()">
+
+      <i class="bi bi-car-front-fill me-2"></i>
+      Obtener Marcas
+
+    </button>
+
+  </div>
+
+  <div class="row justify-content-center g-4">
+
+    @for(marca of listaMarcas; track $index) {
+
+      <div class="col-11 col-sm-6 col-md-4 col-lg-3">
+
+        <div class="car-card">
+
+          <div class="overlay">
+
+            <h3>{{marca.name}}</h3>
+
+            <button
+              class="btn model-btn"
+              type="button"
+              data-bs-toggle="modal"
+              data-bs-target="#exampleModal"
+              (click)="obtenerModelos(marca.id)">
+
+              Ver Modelos
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+  <!-- MODAL -->
+
+  <div
+    class="modal fade"
+    id="exampleModal"
+    tabindex="-1"
+    aria-labelledby="exampleModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+
+      <div class="modal-content custom-modal">
+
+        <div class="modal-header border-0">
+
+          <h1 class="modal-title fs-4">
+
+             Modelos Disponibles
+
+          </h1>
+
+          <button
+            type="button"
+            class="btn-close btn-close-white"
+            data-bs-dismiss="modal">
+
+          </button>
+
+        </div>
+
+        <div class="modal-body">
+
+          <div class="models-grid">
+
+            @for(modelo of listaModelos; track $index) {
+
+              <div class="model-card">
+
+                {{modelo.name}}
+
+              </div>
+
+            } @empty {
+
+              <p class="text-center text-light">
+                No hay modelos disponibles
+              </p>
+
+            }
+
+          </div>
+
+        </div>
+
+        <div class="modal-footer border-0">
+
+          <button
+            type="button"
+            class="btn btn-danger"
+            data-bs-dismiss="modal">
+
+            Cerrar
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
